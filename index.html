@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinned: To-Do App</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>Pinned</h1>
+    <ul id="lists"></ul>
+    <form id="listForm" class="row">
+      <input id="listName" placeholder="New list name" aria-label="New list name" maxlength="30" required>
+      <button>Add list</button>
+    </form>
+  </aside>
+  <main class="note">
+    <header>
+      <h2 id="title"></h2>
+      <div>
+        <button id="renameList" class="ghost">Rename</button>
+        <button id="deleteList" class="ghost">Delete list</button>
+      </div>
+    </header>
+    <div class="bar" aria-hidden="true"><i id="progress"></i></div>
+    <p id="count" aria-live="polite"></p>
+    <form id="taskForm" class="row">
+      <input id="text" class="grow" placeholder="What needs doing?" aria-label="Task" maxlength="200" required>
+      <input id="date" type="date" aria-label="Due date">
+      <input id="time" type="time" aria-label="Due time">
+      <button>Add task</button>
+    </form>
+    <div class="row tools">
+      <div id="filters">
+        <button data-f="all">All</button>
+        <button data-f="active">Active</button>
+        <button data-f="done">Completed</button>
+      </div>
+      <input id="search" class="grow" type="search" placeholder="Search tasks" aria-label="Search tasks">
+      <select id="sort" aria-label="Sort tasks">
+        <option value="manual">My order</option>
+        <option value="due">By due date</option>
+      </select>
+    </div>
+    <ul id="tasks"></ul>
+    <button id="clear" class="ghost">Clear completed</button>
+  </main>
+</div>
+
+<dialog id="editor">
+  <form method="dialog" id="editForm">
+    <h3>Edit task</h3>
+    <label>Task<input id="eText" maxlength="200" required></label>
+    <label>Date<input id="eDate" type="date"></label>
+    <label>Time<input id="eTime" type="time"></label>
+    <label>List<select id="eList"></select></label>
+    <div class="row">
+      <button value="save">Save changes</button>
+      <button value="cancel" class="ghost" formnovalidate>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
+<script src="script.js"></script>
+</body>
+</html>
